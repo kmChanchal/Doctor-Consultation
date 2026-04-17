@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediCare — Expert Doctor Consultations</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --emerald: #0f6e56;
+    --emerald-light: #1D9E75;
+    --emerald-pale: #E1F5EE;
+    --emerald-dark: #085041;
+    --navy: #0c2340;
+    --navy-light: #1a3a5c;
+    --warm: #f9f6f1;
+    --cream: #fdf9f4;
+    --text: #1a1a1a;
+    --text-muted: #5a6b7a;
+    --border: rgba(15,110,86,0.15);
+    --shadow: 0 4px 32px rgba(15,110,86,0.08);
+    --shadow-strong: 0 16px 64px rgba(15,110,86,0.14);
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 72px;
+    background: rgba(253,249,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--navy);
+  }
+  .nav-logo-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--emerald);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-logo-icon svg { width: 20px; height: 20px; fill: white; }
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 600; letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; align-items: center; gap: 2rem; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-muted); font-size: 0.9rem;
+    font-weight: 500; letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--emerald); }
+  .nav-cta {
+    background: var(--emerald); color: white !important;
+    padding: 10px 22px; border-radius: 50px !important;
+    transition: background 0.2s, transform 0.15s !important;
+  }
+  .nav-cta:hover { background: var(--emerald-dark) !important; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 5vw 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; top: 0; right: 0;
+    width: 55%; height: 100%;
+    background: linear-gradient(135deg, var(--emerald-pale) 0%, #c5eadc 100%);
+    clip-path: polygon(12% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+  .hero-dots {
+    position: absolute; top: 120px; right: 8%;
+    width: 180px; height: 180px;
+    background-image: radial-gradient(circle, var(--emerald-light) 1.5px, transparent 1.5px);
+    background-size: 22px 22px;
+    opacity: 0.25;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 560px;
+    animation: fadeUp 0.8s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--emerald-pale); color: var(--emerald-dark);
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 8px 16px; border-radius: 50px;
+    border: 1px solid rgba(15,110,86,0.2);
+    margin-bottom: 1.8rem;
+  }
+  .hero-badge-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--emerald-light);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.8); }
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    line-height: 1.1; font-weight: 700; color: var(--navy);
+    margin-bottom: 1.2rem;
+    letter-spacing: -0.03em;
+  }
+  .hero h1 em { color: var(--emerald); font-style: normal; }
+  .hero p {
+    font-size: 1.05rem; color: var(--text-muted);
+    line-height: 1.75; max-width: 460px; margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--emerald); color: white;
+    padding: 14px 30px; border-radius: 50px;
+    font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--emerald-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,110,86,0.3); }
+  .btn-secondary {
+    color: var(--navy); font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 0;
+    transition: color 0.2s;
+  }
+  .btn-secondary:hover { color: var(--emerald); }
+  .btn-secondary svg { transition: transform 0.2s; }
+  .btn-secondary:hover svg { transform: translateX(4px); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--navy);
+    line-height: 1;
+  }
+  .hero-stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+
+  /* Hero card floating */
+  .hero-card-wrap {
+    position: absolute; right: 5vw; top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-card {
+    background: white; border-radius: 20px;
+    padding: 28px; width: 300px;
+    box-shadow: var(--shadow-strong);
+    border: 1px solid rgba(255,255,255,0.8);
+  }
+  .hc-top { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .hc-avatar {
+    width: 52px; height: 52px; border-radius: 14px;
+    background: linear-gradient(135deg, #1D9E75, #0f6e56);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; font-weight: 700; color: white;
+  }
+  .hc-name { font-weight: 600; font-size: 0.95rem; color: var(--navy); }
+  .hc-spec { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+  .hc-stars { color: #f59e0b; font-size: 0.78rem; }
+  .hc-divider { height: 1px; background: var(--border); margin: 16px 0; }
+  .hc-slot { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .hc-slot-time { font-size: 0.82rem; font-weight: 500; color: var(--navy); }
+  .hc-slot-badge {
+    font-size: 0.7rem; padding: 4px 10px; border-radius: 20px;
+    font-weight: 600;
+  }
+  .hc-avail { background: var(--emerald-pale); color: var(--emerald); }
+  .hc-busy { background: #fef3c7; color: #b45309; }
+  .hc-book-btn {
+    width: 100%; padding: 12px;
+    background: var(--emerald); color: white;
+    border: none; border-radius: 12px; font-weight: 600; font-size: 0.9rem;
+    cursor: pointer; margin-top: 16px; transition: all 0.2s;
+  }
+  .hc-book-btn:hover { background: var(--emerald-dark); }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 90px 5vw; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--emerald);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700; color: var(--navy);
+    line-height: 1.15; letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--text-muted); line-height: 1.7;
+    max-width: 500px;
+  }
+
+  /* ── SPECIALTIES ── */
+  .specialties-bg { background: var(--warm); }
+  .specialties-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px; margin-top: 3rem;
+  }
+  .specialty-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px 20px;
+    text-align: center; cursor: pointer;
+    transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .specialty-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--emerald); transform: scaleX(0); transition: transform 0.3s;
+  }
+  .specialty-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-strong); border-color: transparent; }
+  .specialty-card:hover::before { transform: scaleX(1); }
+  .specialty-icon {
+    width: 56px; height: 56px; border-radius: 16px;
+    background: var(--emerald-pale); margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; transition: background 0.25s;
+  }
+  .specialty-card:hover .specialty-icon { background: var(--emerald); }
+  .specialty-card:hover .specialty-icon .icon-svg { filter: brightness(0) invert(1); }
+  .specialty-name { font-weight: 600; font-size: 0.9rem; color: var(--navy); margin-bottom: 4px; }
+  .specialty-count { font-size: 0.75rem; color: var(--text-muted); }
+
+  /* ── HOW IT WORKS ── */
+  .how-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .how-steps { margin-top: 3rem; }
+  .how-step {
+    display: flex; gap: 20px; margin-bottom: 2.5rem;
+    animation: fadeUp 0.5s ease both;
+  }
+  .how-step:nth-child(1) { animation-delay: 0.1s; }
+  .how-step:nth-child(2) { animation-delay: 0.2s; }
+  .how-step:nth-child(3) { animation-delay: 0.3s; }
+  .how-step:nth-child(4) { animation-delay: 0.4s; }
+  .how-step-num {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: var(--emerald); color: white;
+    font-weight: 700; font-size: 0.95rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .how-step-title { font-weight: 600; font-size: 0.95rem; color: var(--navy); margin-bottom: 4px; }
+  .how-step-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+  .how-visual {
+    background: var(--emerald-pale);
+    border-radius: 24px; padding: 40px;
+    position: relative; min-height: 440px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .how-phone {
+    background: white; border-radius: 36px;
+    width: 230px; height: 400px;
+    box-shadow: var(--shadow-strong);
+    display: flex; flex-direction: column; overflow: hidden;
+    border: 8px solid #e2e8f0;
+  }
+  .how-phone-top {
+    background: var(--emerald); padding: 20px 16px 16px;
+    color: white;
+  }
+  .how-phone-status { font-size: 0.7rem; opacity: 0.7; margin-bottom: 12px; text-align: center; }
+  .how-phone-greet { font-size: 0.9rem; font-weight: 600; }
+  .how-phone-sub { font-size: 0.7rem; opacity: 0.8; margin-top: 2px; }
+  .how-phone-body { flex: 1; padding: 16px; }
+  .how-chat {
+    background: var(--emerald-pale); color: var(--emerald-dark);
+    padding: 10px 12px; border-radius: 12px 12px 12px 2px;
+    font-size: 0.72rem; line-height: 1.5; margin-bottom: 10px;
+  }
+  .how-chat-right {
+    background: var(--emerald); color: white;
+    padding: 10px 12px; border-radius: 12px 12px 2px 12px;
+    font-size: 0.72rem; line-height: 1.5;
+    margin-left: 20px; margin-bottom: 10px;
+  }
+  .how-phone-foot {
+    padding: 10px 16px;
+    border-top: 1px solid var(--border);
+    display: flex; gap: 8px;
+  }
+  .how-phone-input {
+    flex: 1; background: var(--warm); border-radius: 20px;
+    height: 34px; border: none; font-size: 0.72rem;
+    padding: 0 12px; color: var(--text-muted);
+    display: flex; align-items: center;
+  }
+  .how-phone-send {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--emerald); display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ── DOCTORS ── */
+  .doctors-bg { background: white; }
+  .doctors-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem; }
+  .doctors-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
+  .doctor-card {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 20px; overflow: hidden;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+  .doctor-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-strong); }
+  .doctor-card-img {
+    height: 220px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .dc-available {
+    position: absolute; top: 14px; right: 14px;
+    background: white; border-radius: 20px;
+    padding: 5px 10px; font-size: 0.7rem; font-weight: 600;
+    display: flex; align-items: center; gap: 5px; color: var(--emerald);
+  }
+  .dc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald-light); }
+  .doctor-card-body { padding: 20px; }
+  .dc-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .dc-spec { font-size: 0.8rem; color: var(--emerald); font-weight: 600; margin-bottom: 10px; }
+  .dc-meta { display: flex; align-items: center; gap: 12px; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 16px; }
+  .dc-meta span { display: flex; align-items: center; gap: 4px; }
+  .dc-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border); }
+  .dc-fee { font-weight: 700; font-size: 1rem; color: var(--navy); }
+  .dc-fee span { font-size: 0.75rem; color: var(--text-muted); font-weight: 400; }
+  .dc-btn {
+    background: var(--emerald-pale); color: var(--emerald);
+    border: none; padding: 9px 18px; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .dc-btn:hover { background: var(--emerald); color: white; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-bg { background: var(--navy); }
+  .testimonials-bg .section-label { color: #5DCAA5; }
+  .testimonials-bg .section-title { color: white; }
+  .testimonials-bg .section-sub { color: rgba(255,255,255,0.6); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; margin-top: 3rem; }
+  .testimonial-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 28px;
+    transition: all 0.25s;
+  }
+  .testimonial-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+  .tc-stars { color: #fbbf24; font-size: 0.9rem; margin-bottom: 16px; }
+  .tc-text { font-size: 0.92rem; color: rgba(255,255,255,0.8); line-height: 1.7; margin-bottom: 20px; }
+  .tc-author { display: flex; align-items: center; gap: 12px; }
+  .tc-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--emerald); color: white;
+    font-weight: 700; font-size: 0.85rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tc-name { font-weight: 600; font-size: 0.9rem; color: white; }
+  .tc-detail { font-size: 0.75rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  /* ── BOOKING FORM ── */
+  .booking-bg { background: var(--warm); }
+  .booking-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .booking-form {
+    background: white; border-radius: 24px; padding: 40px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700; color: var(--navy); margin-bottom: 6px;
+  }
+  .form-sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 28px; }
+  .form-group { margin-bottom: 18px; }
+  .form-label { font-size: 0.8rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; display: block; }
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; color: var(--text);
+    background: var(--cream);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(15,110,86,0.1);
+  }
+  .form-textarea { min-height: 90px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-submit {
+    width: 100%; padding: 14px;
+    background: var(--emerald); color: white;
+    border: none; border-radius: 12px;
+    font-weight: 600; font-size: 0.95rem;
+    cursor: pointer; margin-top: 8px;
+    transition: all 0.2s;
+  }
+  .form-submit:hover { background: var(--emerald-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(15,110,86,0.3); }
+  .booking-info { padding-top: 20px; }
+  .bi-feature {
+    display: flex; gap: 16px; align-items: flex-start; margin-bottom: 2rem;
+  }
+  .bi-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: var(--emerald-pale);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; flex-shrink: 0;
+  }
+  .bi-title { font-weight: 600; font-size: 0.95rem; color: var(--navy); margin-bottom: 4px; }
+  .bi-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.7);
+    padding: 60px 5vw 30px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 50px; }
+  .footer-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700; color: white; margin-bottom: 12px;
+  }
+  .footer-brand-desc { font-size: 0.85rem; line-height: 1.7; max-width: 280px; }
+  .footer-col-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: white; margin-bottom: 16px; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 10px; }
+  .footer-links a { text-decoration: none; color: rgba(255,255,255,0.6); font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: #5DCAA5; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.8rem; }
+  .footer-copy { color: rgba(255,255,255,0.4); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+  .revealed { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-card-wrap { display: none; }
+    .hero-bg { width: 100%; clip-path: none; opacity: 0.3; }
+    .how-wrap, .booking-wrap { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+    </div>
+    <span class="nav-logo-text">MediCare</span>
+  </a>
+  <div class="nav-links">
+    <a href="#">Specialties</a>
+    <a href="#">Find Doctors</a>
+    <a href="#">How It Works</a>
+    <a href="#">About</a>
+    <a href="#">Sign In</a>
+    <a href="#book" class="nav-cta">Book Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Available 24 / 7 — Consult from anywhere
+    </div>
+    <h1>Your Health,<br><em>Expert Care</em><br>One Click Away</h1>
+    <p>Connect with board-certified doctors instantly via video, audio, or chat. Get prescriptions, lab orders, and follow-up care — all without leaving home.</p>
+    <div class="hero-actions">
+      <a href="#book" class="btn-primary">
+        Book a Consultation
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#how" class="btn-secondary">
+        How it works
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">12K+</div>
+        <div class="hero-stat-label">Consultations done</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">380+</div>
+        <div class="hero-stat-label">Verified doctors</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">4.9★</div>
+        <div class="hero-stat-label">Average rating</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-card-wrap">
+    <div class="hero-card">
+      <div class="hc-top">
+        <div class="hc-avatar">DR</div>
+        <div>
+          <div class="hc-name">Dr. Rina Sharma</div>
+          <div class="hc-spec">Cardiologist · 12 yrs exp</div>
+          <div class="hc-stars">★★★★★ <span style="color:#5a6b7a;font-size:0.7rem;">(128 reviews)</span></div>
+        </div>
+      </div>
+      <div class="hc-divider"></div>
+      <div style="font-size:0.75rem;font-weight:600;color:#5a6b7a;margin-bottom:12px;text-transform:uppercase;letter-spacing:0.06em;">Today's Slots</div>
+      <div class="hc-slot">
+        <span class="hc-slot-time">10:00 AM</span>
+        <span class="hc-slot-badge hc-avail">Available</span>
+      </div>
+      <div class="hc-slot">
+        <span class="hc-slot-time">11:30 AM</span>
+        <span class="hc-slot-badge hc-busy">Booked</span>
+      </div>
+      <div class="hc-slot">
+        <span class="hc-slot-time">2:00 PM</span>
+        <span class="hc-slot-badge hc-avail">Available</span>
+      </div>
+      <div class="hc-slot">
+        <span class="hc-slot-time">4:30 PM</span>
+        <span class="hc-slot-badge hc-avail">Available</span>
+      </div>
+      <button class="hc-book-btn">Book Appointment →</button>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALTIES -->
+<section class="specialties-bg reveal" id="specialties">
+  <div class="section-label">Browse by Specialty</div>
+  <div class="section-title">Find the Right<br>Specialist for You</div>
+  <div class="specialties-grid">
+    <div class="specialty-card">
+      <div class="specialty-icon"><span class="icon-svg">🫀</span></div>
+      <div class="specialty-name">Cardiology</div>
+      <div class="specialty-count">42 doctors</div>
+    </div>
+    <div class="specialty-card">
+      <div class="specialty-icon"><span class="icon-svg">🧠</span></div>
+      <div class="specialty-name">Neurology</div>
+      <div class="specialty-count">28 doctors</div>
+    </div>
+    <div class="specialty-card">
+      <div class="specialty-icon"><span class="icon-svg">🦴</span></div>
+      <div class="specialty-name">Orthopedics</div>
+      <div class="specialty-count">35 doctors</div>
+    </div>
+    <div class="specialty-card">
+      <div class="specialty-icon"><span class="icon-svg">👁</span></div>
+      <div class="specialty-name">Ophthalmology</div>
+      <div class="specialty-count">22 doctors</div>
+    </div>
+    <div class="specialty-card">
+      <div class="specialty-icon"><span class="icon-svg">🦷</span></div>
+      <div class="specialty-name">Dentistry</div>
+      <div class="specialty-count">56 doctors</div>
+    </div>
+    <div class="specialty-card">
+      <div class="specialty-icon"><span class="icon-svg">🍼</span></div>
+      <div class="specialty-name">Pediatrics</div>
+      <div class="specialty-count">38 doctors</div>
+    </div>
+    <div class="specialty-card">
+      <div class="specialty-icon"><span class="icon-svg">🧬</span></div>
+      <div class="specialty-name">Dermatology</div>
+      <div class="specialty-count">31 doctors</div>
+    </div>
+    <div class="specialty-card">
+      <div class="specialty-icon"><span class="icon-svg">🩺</span></div>
+      <div class="specialty-name">General Practice</div>
+      <div class="specialty-count">74 doctors</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="reveal">
+  <div class="how-wrap">
+    <div>
+      <div class="section-label">The Process</div>
+      <div class="section-title">Healthcare Made<br>Beautifully Simple</div>
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="how-step-num">01</div>
+          <div>
+            <div class="how-step-title">Choose Your Specialist</div>
+            <div class="how-step-desc">Browse hundreds of verified, board-certified doctors across 40+ specialties. Filter by rating, availability, and language.</div>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">02</div>
+          <div>
+            <div class="how-step-title">Book a Time Slot</div>
+            <div class="how-step-desc">Pick any available slot — including same-day appointments. Receive instant confirmation to your email and phone.</div>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">03</div>
+          <div>
+            <div class="how-step-title">Consult via Video or Chat</div>
+            <div class="how-step-desc">Join your secure consultation right from our app. Share health records, describe symptoms, get expert advice.</div>
+          </div>
+        </div>
+        <div class="how-step">
+          <div class="how-step-num">04</div>
+          <div>
+            <div class="how-step-title">Receive Your Care Plan</div>
+            <div class="how-step-desc">Get prescriptions, lab orders, or referrals digitally. All notes stored securely in your health record.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="how-visual">
+      <div class="how-phone">
+        <div class="how-phone-top">
+          <div class="how-phone-status">9:41 AM · MediCare</div>
+          <div class="how-phone-greet">Hi, Priya 👋</div>
+          <div class="how-phone-sub">Your consultation is in 10 mins</div>
+        </div>
+        <div class="how-phone-body">
+          <div class="how-chat">Hello Priya, I've reviewed your health history. Could you describe your chest symptoms in more detail?</div>
+          <div class="how-chat-right">It's a mild pressure on the left side, especially in the mornings.</div>
+          <div class="how-chat">Thank you. This pattern often relates to posture or stress. I'd like to order an ECG to be thorough. Are you okay with that?</div>
+          <div class="how-chat-right">Yes, please go ahead.</div>
+          <div class="how-chat">I'm sending the lab order now. You'll get results in 24 hours. 🩺</div>
+        </div>
+        <div class="how-phone-foot">
+          <div class="how-phone-input">Type a message...</div>
+          <div class="how-phone-send">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 8l12-6-5 6 5 6-12-6z" fill="white"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="doctors-bg reveal" id="doctors">
+  <div class="doctors-header">
+    <div>
+      <div class="section-label">Our Specialists</div>
+      <div class="section-title">Meet Our Top-Rated<br>Doctors</div>
+    </div>
+    <a href="#" class="btn-secondary" style="white-space:nowrap;">View all 380+ doctors →</a>
+  </div>
+  <div class="doctors-grid">
+    <div class="doctor-card">
+      <div class="doctor-card-img" style="background:linear-gradient(135deg,#e1f5ee,#c5eadc);">
+        🧑‍⚕️
+        <div class="dc-available"><div class="dc-dot"></div> Online now</div>
+      </div>
+      <div class="doctor-card-body">
+        <div class="dc-name">Dr. Arjun Mehta</div>
+        <div class="dc-spec">Cardiologist</div>
+        <div class="dc-meta">
+          <span>★ 4.9</span>
+          <span>· 15 yrs</span>
+          <span>· AIIMS Delhi</span>
+        </div>
+        <div class="dc-footer">
+          <div class="dc-fee">₹800 <span>/ session</span></div>
+          <button class="dc-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <div class="doctor-card-img" style="background:linear-gradient(135deg,#fef3c7,#fde68a);">
+        👩‍⚕️
+        <div class="dc-available"><div class="dc-dot"></div> Online now</div>
+      </div>
+      <div class="doctor-card-body">
+        <div class="dc-name">Dr. Priya Iyer</div>
+        <div class="dc-spec">Neurologist</div>
+        <div class="dc-meta">
+          <span>★ 4.8</span>
+          <span>· 11 yrs</span>
+          <span>· CMC Vellore</span>
+        </div>
+        <div class="dc-footer">
+          <div class="dc-fee">₹700 <span>/ session</span></div>
+          <button class="dc-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <div class="doctor-card-img" style="background:linear-gradient(135deg,#ede9fe,#c4b5fd);">
+        🧑‍⚕️
+      </div>
+      <div class="doctor-card-body">
+        <div class="dc-name">Dr. Rohan Gupta</div>
+        <div class="dc-spec">Dermatologist</div>
+        <div class="dc-meta">
+          <span>★ 4.9</span>
+          <span>· 9 yrs</span>
+          <span>· KEM Mumbai</span>
+        </div>
+        <div class="dc-footer">
+          <div class="dc-fee">₹600 <span>/ session</span></div>
+          <button class="dc-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <div class="doctor-card-img" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8);">
+        👩‍⚕️
+        <div class="dc-available"><div class="dc-dot"></div> Online now</div>
+      </div>
+      <div class="doctor-card-body">
+        <div class="dc-name">Dr. Sneha Kapoor</div>
+        <div class="dc-spec">Pediatrician</div>
+        <div class="dc-meta">
+          <span>★ 5.0</span>
+          <span>· 13 yrs</span>
+          <span>· PGI Chandigarh</span>
+        </div>
+        <div class="dc-footer">
+          <div class="dc-fee">₹550 <span>/ session</span></div>
+          <button class="dc-btn">Book Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-bg reveal">
+  <div class="section-label">Patient Stories</div>
+  <div class="section-title">Trusted by Thousands<br>Across India</div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="tc-stars">★★★★★</div>
+      <div class="tc-text">"I had a severe migraine at 2 AM. Within 10 minutes, I was talking to a neurologist who prescribed relief medication. I couldn't believe healthcare could be this responsive."</div>
+      <div class="tc-author">
+        <div class="tc-avatar">AK</div>
+        <div>
+          <div class="tc-name">Aditya Kumar</div>
+          <div class="tc-detail">Patient · Bangalore</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="tc-stars">★★★★★</div>
+      <div class="tc-text">"As a working mother, finding time to visit a clinic was nearly impossible. MediCare's video consultation for my daughter's checkup was a lifesaver — quick, professional, and genuinely caring."</div>
+      <div class="tc-author">
+        <div class="tc-avatar">MS</div>
+        <div>
+          <div class="tc-name">Meera Srinivasan</div>
+          <div class="tc-detail">Patient · Chennai</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="tc-stars">★★★★★</div>
+      <div class="tc-text">"The doctor was incredibly thorough, asked the right questions, and sent my prescription directly to my pharmacy. Seamless end to end. This is how modern healthcare should work."</div>
+      <div class="tc-author">
+        <div class="tc-avatar">RV</div>
+        <div>
+          <div class="tc-name">Rahul Verma</div>
+          <div class="tc-detail">Patient · Delhi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING FORM -->
+<section class="booking-bg reveal" id="book">
+  <div class="booking-wrap">
+    <div class="booking-form">
+      <div class="form-title">Book Your Consultation</div>
+      <div class="form-sub">Fill in the details below and we'll confirm your slot in minutes.</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" type="text" placeholder="Aarav">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input class="form-input" type="text" placeholder="Singh">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" type="email" placeholder="aarav@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input class="form-input" type="tel" placeholder="+91 98765 43210">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Specialty</label>
+          <select class="form-select">
+            <option value="">Select...</option>
+            <option>Cardiology</option>
+            <option>Neurology</option>
+            <option>Dermatology</option>
+            <option>Pediatrics</option>
+            <option>Orthopedics</option>
+            <option>General Practice</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Preferred Date</label>
+          <input class="form-input" type="date">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Consultation Type</label>
+        <select class="form-select">
+          <option>Video Call</option>
+          <option>Audio Call</option>
+          <option>Chat</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Describe Your Symptoms</label>
+        <textarea class="form-textarea" placeholder="Brief description of your health concern..."></textarea>
+      </div>
+      <button class="form-submit">Confirm Booking →</button>
+    </div>
+
+    <div class="booking-info">
+      <div class="section-label">Why MediCare</div>
+      <div class="section-title" style="margin-bottom:2rem;">The Smarter Way<br>to See a Doctor</div>
+      <div class="bi-feature">
+        <div class="bi-icon">🔒</div>
+        <div>
+          <div class="bi-title">End-to-End Encrypted</div>
+          <div class="bi-desc">All consultations and health records are secured with 256-bit encryption. Your privacy is our top priority.</div>
+        </div>
+      </div>
+      <div class="bi-feature">
+        <div class="bi-icon">⚡</div>
+        <div>
+          <div class="bi-title">Same-Day Appointments</div>
+          <div class="bi-desc">Hundreds of doctors are available today. Book a slot and consult within the hour — no waiting rooms.</div>
+        </div>
+      </div>
+      <div class="bi-feature">
+        <div class="bi-icon">📋</div>
+        <div>
+          <div class="bi-title">Instant Digital Prescriptions</div>
+          <div class="bi-desc">Receive legally valid e-prescriptions and lab orders directly to your phone after every consultation.</div>
+        </div>
+      </div>
+      <div class="bi-feature">
+        <div class="bi-icon">🌐</div>
+        <div>
+          <div class="bi-title">Multi-Language Support</div>
+          <div class="bi-desc">Consult in Hindi, Tamil, Telugu, Bengali, Marathi and more. Healthcare that speaks your language.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">MediCare</div>
+      <div class="footer-brand-desc">India's most trusted platform for online doctor consultations. Board-certified specialists, available 24/7.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Specialties</div>
+      <ul class="footer-links">
+        <li><a href="#">Cardiology</a></li>
+        <li><a href="#">Neurology</a></li>
+        <li><a href="#">Dermatology</a></li>
+        <li><a href="#">Pediatrics</a></li>
+        <li><a href="#">Orthopedics</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">For Doctors</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Support</div>
+      <ul class="footer-links">
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 MediCare Technologies Pvt. Ltd. All rights reserved.</div>
+    <div style="font-size:0.8rem;color:rgba(255,255,255,0.4);">Made with care in India 🇮🇳</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('revealed'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // Book button interaction
+  document.querySelectorAll('.dc-btn, .hc-book-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelector('#book').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Form submit
+  document.querySelector('.form-submit').addEventListener('click', () => {
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = '✓ Booking Confirmed!';
+    btn.style.background = '#085041';
+    setTimeout(() => {
+      btn.textContent = 'Confirm Booking →';
+      btn.style.background = '';
+    }, 3000);
+  });
+</script>
+</body>
+</html>
